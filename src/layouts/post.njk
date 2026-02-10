@@ -1,0 +1,33 @@
+---
+layout: base.njk
+---
+<article class="post">
+  <header>
+    <h1>{{ title }}</h1>
+    <time datetime="{{ date }}">{{ date | dateDisplay }}</time>
+    {% if tags %}
+    <ul class="tags">
+      {% for tag in tags %}
+        {% if tag != "post" %}
+          <li><a href="/tags/{{ tag }}/">#{{ tag }}</a></li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </header>
+  
+  <div class="content">
+    {{ content | safe }}
+  </div>
+
+  <nav class="post-navigation">
+    <ul>
+      {%- if collections.post %}
+      {%- set nextPost = collections.post | getNextCollectionItem(page) %}
+      {%- set previousPost = collections.post | getPreviousCollectionItem(page) %}
+      {%- if nextPost %}<li>Next: <a href="{{ nextPost.url }}">{{ nextPost.data.title }}</a></li>{% endif %}
+      {%- if previousPost %}<li>Previous: <a href="{{ previousPost.url }}">{{ previousPost.data.title }}</a></li>{% endif %}
+      {%- endif %}
+    </ul>
+  </nav>
+</article>

@@ -1,0 +1,23 @@
+---
+layout: base.njk
+title: Home
+---
+<section class="intro">
+  <h1>Welcome to my digital garden.</h1>
+  <p>I write about web development, design, and my journey as a developer.</p>
+</section>
+
+<section class="latest-posts">
+  <h2>Latest Posts</h2>
+  <ul class="post-list">
+  {% for post in collections.post | reverse %}
+    <li>
+      <article>
+        <h3><a href="{{ post.url }}">{{ post.data.title }}</a></h3>
+        <time datetime="{{ post.date }}">{{ post.date | dateDisplay }}</time>
+        <p>{{ post.data.description }}</p>
+      </article>
+    </li>
+  {% endfor %}
+  </ul>
+</section>

@@ -1,0 +1,9 @@
+{
+    "title": "Vamsi's Personal Blog",
+    "url": "https://example.com",
+    "description": "A personal blog about web development, design, and life.",
+    "author": {
+        "name": "Vamsi",
+        "email": "vamsi@example.com"
+    }
+}
